@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Workbench — Everyday Tools That Just Work</title>
+<meta name="description" content="A free toolbox of 18 everyday calculators, converters and generators — GST, EMI, bill splitting, image compression, PDF merging, QR codes, password generation and more, all in one page." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ TOP BAR : required identity + Digital Heroes button ============ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand">WORKBENCH<small>Everyday tools, one page</small></span>
+      <!-- TODO: replace the name and email below with your real, reachable details before deploying -->
+      <span class="owner">Built by <strong>Dharmendra</strong> · <a href="mailto:dharmendrayad0107@gmail.com">dharmendrayad0107@gmail.com</a></span>
+    </div>
+    <a class="btn-heroes" href="https://digitalheroesco.com" target="_blank" rel="noopener">Built for Digital Heroes</a>
+  </header>
+
+  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="sidebar">
+    <span>☰ Browse tools</span><span id="mobileNavCurrent">GST Calculator</span>
+  </button>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="layout">
+    <!-- ============ SIDEBAR NAV ============ -->
+    <nav class="sidebar" id="sidebar" aria-label="Tool list">
+
+      <div class="sidebar-drawer-header">
+        <span class="brand" style="font-size:0.95rem;">WORKBENCH</span>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Money</span>
+        <a class="nav-item active" href="#gst" data-tool="gst"><span class="chip">GST</span> GST / Invoice Calculator</a>
+        <a class="nav-item" href="#emi" data-tool="emi"><span class="chip">EMI</span> EMI / Loan Calculator</a>
+        <a class="nav-item" href="#split" data-tool="split"><span class="chip">SPL</span> Split the Bill</a>
+        <a class="nav-item" href="#pct" data-tool="pct"><span class="chip">PCT</span> Percentage Calculator</a>
+        <a class="nav-item" href="#tax" data-tool="tax"><span class="chip">TAX</span> Income Tax (India)</a>
+        <a class="nav-item" href="#discount" data-tool="discount"><span class="chip">OFF</span> Discount Calculator</a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Convert</span>
+        <a class="nav-item" href="#unit" data-tool="unit"><span class="chip">UNT</span> Unit Converter</a>
+        <a class="nav-item" href="#fx" data-tool="fx"><span class="chip">FX</span> Currency Converter</a>
+        <a class="nav-item" href="#bmi" data-tool="bmi"><span class="chip">BMI</span> BMI Calculator</a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Time</span>
+        <a class="nav-item" href="#age" data-tool="age"><span class="chip">AGE</span> Age Calculator</a>
+        <a class="nav-item" href="#days" data-tool="days"><span class="chip">DAYS</span> Days Between Dates</a>
+        <a class="nav-item" href="#clock" data-tool="clock"><span class="chip">CLK</span> World Clock</a>
+        <a class="nav-item" href="#timer" data-tool="timer"><span class="chip">TMR</span> Pomodoro Timer</a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Text &amp; Dev</span>
+        <a class="nav-item" href="#json" data-tool="json"><span class="chip">JSN</span> JSON Formatter</a>
+        <a class="nav-item" href="#words" data-tool="words"><span class="chip">WRD</span> Word &amp; Char Counter</a>
+        <a class="nav-item" href="#case" data-tool="case"><span class="chip">CSE</span> Text Case Converter</a>
+        <a class="nav-item" href="#seo" data-tool="seo"><span class="chip">SEO</span> Meta Tag Generator</a>
+        <a class="nav-item" href="#pwd" data-tool="pwd"><span class="chip">PWD</span> Password Generator</a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Creative</span>
+        <a class="nav-item" href="#img" data-tool="img"><span class="chip">IMG</span> Image Compressor</a>
+        <a class="nav-item" href="#pdf" data-tool="pdf"><span class="chip">PDF</span> PDF Merger</a>
+        <a class="nav-item" href="#qr" data-tool="qr"><span class="chip">QR</span> QR Code Generator</a>
+        <a class="nav-item" href="#barcode" data-tool="barcode"><span class="chip">BAR</span> Barcode Generator</a>
+        <a class="nav-item" href="#hex" data-tool="hex"><span class="chip">HEX</span> Color Palette Generator</a>
+        <a class="nav-item" href="#cv" data-tool="cv"><span class="chip">CV</span> Resume Builder</a>
+      </div>
+
+    </nav>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="content" id="content">
+
+      <!-- ===================== GST / INVOICE CALCULATOR ===================== -->
+      <section class="tool-panel active" id="tool-gst" data-tool="gst">
+        <p class="tool-eyebrow">Money · 01</p>
+        <h1 class="tool-title">GST / Invoice Calculator</h1>
+        <p class="tool-desc">Add GST to a base price, or pull GST back out of a price that already includes tax. Splits into CGST + SGST for in-state sales or IGST for inter-state.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="gst-amount">Amount (₹)</label>
+            <input type="number" id="gst-amount" placeholder="e.g. 1000" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="gst-rate">GST Rate (%)</label>
+            <select id="gst-rate">
+              <option value="3">3%</option>
+              <option value="5">5%</option>
+              <option value="12">12%</option>
+              <option value="18" selected>18%</option>
+              <option value="28">28%</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="gst-direction">Calculation</label>
+            <select id="gst-direction">
+              <option value="exclusive">Add GST (amount excludes tax)</option>
+              <option value="inclusive">Remove GST (amount includes tax)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gst-split">Tax Split</label>
+            <select id="gst-split">
+              <option value="intra">Intra-state (CGST + SGST)</option>
+              <option value="inter">Inter-state (IGST)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="gst-calculate">Calculate</button></div>
+
+        <div class="readout" id="gst-result" style="display:none;">
+          <div class="readout-grid">
+            <div><span class="readout-label">Base Amount</span><span class="readout-value small" id="gst-base">—</span></div>
+            <div id="gst-row-intra"><span class="readout-label">CGST</span><span class="readout-value small" id="gst-cgst">—</span></div>
+            <div id="gst-row-intra2"><span class="readout-label">SGST</span><span class="readout-value small" id="gst-sgst">—</span></div>
+            <div id="gst-row-inter" style="display:none;"><span class="readout-label">IGST</span><span class="readout-value small" id="gst-igst">—</span></div>
+            <div><span class="readout-label">Total Payable</span><span class="readout-value" id="gst-total">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== EMI / LOAN CALCULATOR ===================== -->
+      <section class="tool-panel" id="tool-emi" data-tool="emi">
+        <p class="tool-eyebrow">Money · 02</p>
+        <h1 class="tool-title">EMI / Loan Calculator</h1>
+        <p class="tool-desc">Work out your monthly installment, total interest, and total repayment for any loan — home, car, personal, or education.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="emi-principal">Loan Amount (₹)</label>
+            <input type="number" id="emi-principal" placeholder="e.g. 500000" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="emi-rate">Annual Interest Rate (%)</label>
+            <input type="number" id="emi-rate" placeholder="e.g. 9.5" min="0" step="0.01" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="emi-tenure">Loan Tenure</label>
+            <input type="number" id="emi-tenure" placeholder="e.g. 5" min="1" step="1" />
+          </div>
+          <div class="field">
+            <label for="emi-tenure-unit">Tenure Unit</label>
+            <select id="emi-tenure-unit">
+              <option value="years">Years</option>
+              <option value="months">Months</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="emi-calculate">Calculate EMI</button></div>
+        <div class="error-box" id="emi-error" style="display:none;"></div>
+
+        <div class="readout" id="emi-result" style="display:none;">
+          <div class="readout-grid">
+            <div><span class="readout-label">Monthly EMI</span><span class="readout-value" id="emi-monthly">—</span></div>
+            <div><span class="readout-label">Total Interest</span><span class="readout-value small" id="emi-interest">—</span></div>
+            <div><span class="readout-label">Total Payment</span><span class="readout-value small" id="emi-total">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SPLIT THE BILL ===================== -->
+      <section class="tool-panel" id="tool-split" data-tool="split">
+        <p class="tool-eyebrow">Money · 03</p>
+        <h1 class="tool-title">Split the Bill</h1>
+        <p class="tool-desc">Everyone ordered something different — add each person's subtotal, set a tip and tax, and split both fairly based on what each person actually spent.</p>
+
+        <div id="split-people"></div>
+        <div class="btn-row">
+          <button class="btn-ghost btn" id="split-add-person" type="button">+ Add person</button>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="split-tip">Tip (%)</label>
+            <input type="number" id="split-tip" value="10" min="0" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="split-tax">Tax (%)</label>
+            <input type="number" id="split-tax" value="0" min="0" step="0.5" />
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="split-calculate">Split the Bill</button></div>
+        <div class="error-box" id="split-error" style="display:none;"></div>
+        <div class="readout" id="split-result" style="display:none;"></div>
+      </section>
+
+      <!-- ===================== PERCENTAGE CALCULATOR ===================== -->
+      <section class="tool-panel" id="tool-pct" data-tool="pct">
+        <p class="tool-eyebrow">Money · 04</p>
+        <h1 class="tool-title">Percentage Calculator</h1>
+        <p class="tool-desc">Three quick percentage calculations in one place — no more re-deriving the formula every time.</p>
+
+        <h3>What is X% of Y?</h3>
+        <div class="row">
+          <div class="field"><label for="pct1-x">X (%)</label><input type="number" id="pct1-x" placeholder="e.g. 15" /></div>
+          <div class="field"><label for="pct1-y">Y</label><input type="number" id="pct1-y" placeholder="e.g. 2400" /></div>
+        </div>
+        <div class="readout"><span class="readout-label">Result</span><span class="readout-value" id="pct1-result">—</span></div>
+
+        <h3 style="margin-top:1.8rem;">X is what % of Y?</h3>
+        <div class="row">
+          <div class="field"><label for="pct2-x">X</label><input type="number" id="pct2-x" placeholder="e.g. 360" /></div>
+          <div class="field"><label for="pct2-y">Y</label><input type="number" id="pct2-y" placeholder="e.g. 1200" /></div>
+        </div>
+        <div class="readout"><span class="readout-label">Result</span><span class="readout-value" id="pct2-result">—</span></div>
+
+        <h3 style="margin-top:1.8rem;">Increase / decrease X by Y%</h3>
+        <div class="row">
+          <div class="field"><label for="pct3-x">X</label><input type="number" id="pct3-x" placeholder="e.g. 5000" /></div>
+          <div class="field"><label for="pct3-percent">Y (%)</label><input type="number" id="pct3-percent" placeholder="e.g. 12" /></div>
+          <div class="field">
+            <label for="pct3-direction">Direction</label>
+            <select id="pct3-direction"><option value="increase">Increase</option><option value="decrease">Decrease</option></select>
+          </div>
+        </div>
+        <div class="readout"><span class="readout-label">Result</span><span class="readout-value" id="pct3-result">—</span></div>
+      </section>
+
+      <!-- ===================== INCOME TAX CALCULATOR (INDIA) ===================== -->
+      <section class="tool-panel" id="tool-tax" data-tool="tax">
+        <p class="tool-eyebrow">Money · 05</p>
+        <h1 class="tool-title">Income Tax Calculator (India)</h1>
+        <p class="tool-desc">Quick side-by-side estimate under the Old and New tax regimes, using FY 2026-27 slabs. This is a simplified estimate for planning — not a substitute for advice from a CA or the official income tax calculator.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="tax-income">Annual Gross Income (₹)</label>
+            <input type="number" id="tax-income" placeholder="e.g. 1200000" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="tax-age">Age Group</label>
+            <select id="tax-age">
+              <option value="below60">Below 60</option>
+              <option value="senior">60 – 80 (Senior Citizen)</option>
+              <option value="supersenior">80+ (Super Senior)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <label><input type="checkbox" id="tax-salaried" checked /> I'm a salaried employee (apply standard deduction)</label>
+        </div>
+
+        <div class="field">
+          <label for="tax-deductions">Old-regime deductions — 80C, 80D, HRA, home loan interest, etc. (₹)</label>
+          <input type="number" id="tax-deductions" placeholder="e.g. 150000" min="0" step="1000" value="0" />
+          <p class="hint">Only used for the Old Regime — the New Regime doesn't allow these deductions.</p>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="tax-calculate">Compare Regimes</button></div>
+        <div class="error-box" id="tax-error" style="display:none;"></div>
+
+        <div class="readout" id="tax-result" style="display:none;">
+          <div class="readout-grid">
+            <div><span class="readout-label">Old Regime Tax</span><span class="readout-value small" id="tax-old">—</span></div>
+            <div><span class="readout-label">New Regime Tax</span><span class="readout-value small" id="tax-new">—</span></div>
+            <div><span class="readout-label">Better Choice</span><span class="readout-value green" id="tax-winner">—</span></div>
+          </div>
+          <p class="readout-note">Includes 4% cess and applicable surcharge. Excludes special-rate income (capital gains, lottery), surcharge marginal relief, and HRA-specific math — for an exact figure, use the official calculator at incometax.gov.in or talk to a CA.</p>
+        </div>
+      </section>
+
+      <!-- ===================== DISCOUNT / SALE PRICE CALCULATOR ===================== -->
+      <section class="tool-panel" id="tool-discount" data-tool="discount">
+        <p class="tool-eyebrow">Money · 06</p>
+        <h1 class="tool-title">Discount / Sale Price Calculator</h1>
+        <p class="tool-desc">Find the final price and your real savings — including stacked discounts like "40% off, extra 10% off".</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="discount-price">Original Price (₹)</label>
+            <input type="number" id="discount-price" placeholder="e.g. 2499" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="discount-pct1">Discount (%)</label>
+            <input type="number" id="discount-pct1" placeholder="e.g. 40" min="0" max="100" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="discount-pct2">Extra Discount (%, optional)</label>
+            <input type="number" id="discount-pct2" placeholder="e.g. 10" min="0" max="100" step="0.1" value="0" />
+          </div>
+        </div>
+
+        <div class="readout">
+          <div class="readout-grid">
+            <div><span class="readout-label">Final Price</span><span class="readout-value" id="discount-final">—</span></div>
+            <div><span class="readout-label">You Save</span><span class="readout-value small green" id="discount-savings">—</span></div>
+            <div><span class="readout-label">Effective Discount</span><span class="readout-value small" id="discount-effective">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== UNIT CONVERTER ===================== -->
+      <section class="tool-panel" id="tool-unit" data-tool="unit">
+        <p class="tool-eyebrow">Convert · 07</p>
+        <h1 class="tool-title">Unit Converter</h1>
+        <p class="tool-desc">Convert between everyday units of length, weight, temperature and volume.</p>
+
+        <div class="field">
+          <label for="unit-category">Category</label>
+          <select id="unit-category">
+            <option value="length">Length</option>
+            <option value="weight">Weight / Mass</option>
+            <option value="temperature">Temperature</option>
+            <option value="volume">Volume</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="unit-value">Value</label>
+            <input type="number" id="unit-value" value="1" />
+          </div>
+          <div class="field">
+            <label for="unit-from">From</label>
+            <select id="unit-from"></select>
+          </div>
+          <div class="field">
+            <label for="unit-to">To</label>
+            <select id="unit-to"></select>
+          </div>
+        </div>
+
+        <div class="readout">
+          <span class="readout-label">Result</span>
+          <span class="readout-value" id="unit-result">—</span>
+        </div>
+      </section>
+
+      <!-- ===================== CURRENCY CONVERTER ===================== -->
+      <section class="tool-panel" id="tool-fx" data-tool="fx">
+        <p class="tool-eyebrow">Convert · 08</p>
+        <h1 class="tool-title">Currency Converter</h1>
+        <p class="tool-desc">Live exchange rates, fetched on demand from a free, no-key public rate service. Needs an internet connection.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="fx-amount">Amount</label>
+            <input type="number" id="fx-amount" value="100" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="fx-from">From</label>
+            <select id="fx-from"></select>
+          </div>
+          <div class="field">
+            <label for="fx-to">To</label>
+            <select id="fx-to"></select>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="fx-convert">Convert</button></div>
+        <div class="error-box" id="fx-error" style="display:none;"></div>
+        <div class="readout" id="fx-result-box" style="display:none;">
+          <span class="readout-label">Converted Amount</span>
+          <span class="readout-value" id="fx-result">—</span>
+          <p class="readout-note" id="fx-rate-note"></p>
+        </div>
+      </section>
+
+      <!-- ===================== AGE CALCULATOR ===================== -->
+      <section class="tool-panel" id="tool-age" data-tool="age">
+        <p class="tool-eyebrow">Time · 10</p>
+        <h1 class="tool-title">Age Calculator</h1>
+        <p class="tool-desc">Exact age in years, months and days, plus how long until the next birthday.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="age-dob">Date of Birth</label>
+            <input type="date" id="age-dob" />
+          </div>
+          <div class="field">
+            <label for="age-asof">As Of Date</label>
+            <input type="date" id="age-asof" />
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="age-calculate">Calculate Age</button></div>
+        <div class="error-box" id="age-error" style="display:none;"></div>
+
+        <div class="readout" id="age-result" style="display:none;">
+          <div class="readout-grid">
+            <div><span class="readout-label">Age</span><span class="readout-value" id="age-ymd">—</span></div>
+            <div><span class="readout-label">Total Days Lived</span><span class="readout-value small" id="age-totaldays">—</span></div>
+            <div><span class="readout-label">Next Birthday In</span><span class="readout-value small" id="age-nextbday">—</span></div>
+            <div><span class="readout-label">Born On A</span><span class="readout-value small" id="age-weekday">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== DAYS BETWEEN DATES ===================== -->
+      <section class="tool-panel" id="tool-days" data-tool="days">
+        <p class="tool-eyebrow">Time · 11</p>
+        <h1 class="tool-title">Days Between Dates</h1>
+        <p class="tool-desc">Count down to a deadline, or count back to a memory — total days, weeks, and working days.</p>
+
+        <div class="row">
+          <div class="field"><label for="days-from">From</label><input type="date" id="days-from" /></div>
+          <div class="field"><label for="days-to">To</label><input type="date" id="days-to" /></div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="days-calculate">Calculate</button></div>
+        <div class="error-box" id="days-error" style="display:none;"></div>
+
+        <div class="readout" id="days-result" style="display:none;">
+          <div class="readout-grid">
+            <div><span class="readout-label">Total Days</span><span class="readout-value" id="days-total">—</span></div>
+            <div><span class="readout-label">Weeks + Days</span><span class="readout-value small" id="days-weeks">—</span></div>
+            <div><span class="readout-label">Working Days (Mon–Fri)</span><span class="readout-value small" id="days-business">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== WORLD CLOCK ===================== -->
+      <section class="tool-panel" id="tool-clock" data-tool="clock">
+        <p class="tool-eyebrow">Time · 12</p>
+        <h1 class="tool-title">World Clock</h1>
+        <p class="tool-desc">See what time it is anywhere, right now, updating live.</p>
+
+        <div class="row">
+          <div class="field" style="flex:2;">
+            <label for="clock-city-select">Add a city</label>
+            <select id="clock-city-select"></select>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" id="clock-add" type="button">+ Add City</button></div>
+
+        <div class="readout" style="margin-top:1rem;">
+          <div class="readout-grid" id="clock-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================== POMODORO / COUNTDOWN TIMER ===================== -->
+      <section class="tool-panel" id="tool-timer" data-tool="timer">
+        <p class="tool-eyebrow">Time · 13</p>
+        <h1 class="tool-title">Pomodoro Timer</h1>
+        <p class="tool-desc">Focus in timed sprints. Pick a preset or set your own minutes, then start.</p>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-preset="25">Focus (25 min)</button>
+          <button class="btn btn-ghost" data-preset="5">Short Break (5 min)</button>
+          <button class="btn btn-ghost" data-preset="15">Long Break (15 min)</button>
+        </div>
+        <div class="row">
+          <div class="field"><label for="timer-custom">Custom minutes</label><input type="number" id="timer-custom" min="1" max="180" placeholder="e.g. 45" /></div>
+          <div class="field" style="align-self:flex-end;"><button class="btn btn-ghost" id="timer-set-custom" type="button">Set</button></div>
+        </div>
+
+        <div class="readout" style="text-align:center;">
+          <span class="readout-label">Time Remaining</span>
+          <div class="readout-value" id="timer-display" style="font-size:3.4rem; letter-spacing:0.05em;">25:00</div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center; margin-top:1rem;">
+          <button class="btn" id="timer-start">Start</button>
+          <button class="btn btn-ghost" id="timer-pause">Pause</button>
+          <button class="btn btn-ghost" id="timer-reset">Reset</button>
+        </div>
+        <p class="hint" id="timer-status" style="text-align:center;"></p>
+      </section>
+
+      <!-- ===================== BMI CALCULATOR ===================== -->
+      <section class="tool-panel" id="tool-bmi" data-tool="bmi">
+        <p class="tool-eyebrow">Convert · 09</p>
+        <h1 class="tool-title">BMI Calculator</h1>
+        <p class="tool-desc">A quick body-mass-index screening number. It's a general guide only — it doesn't account for muscle mass, age or body composition.</p>
+
+        <div class="field">
+          <label for="bmi-unit">Units</label>
+          <select id="bmi-unit">
+            <option value="metric">Metric (cm / kg)</option>
+            <option value="imperial">Imperial (ft+in / lb)</option>
+          </select>
+        </div>
+
+        <div class="row" id="bmi-metric-fields">
+          <div class="field"><label for="bmi-height-cm">Height (cm)</label><input type="number" id="bmi-height-cm" placeholder="e.g. 170" /></div>
+          <div class="field"><label for="bmi-weight-kg">Weight (kg)</label><input type="number" id="bmi-weight-kg" placeholder="e.g. 65" /></div>
+        </div>
+
+        <div class="row" id="bmi-imperial-fields" style="display:none;">
+          <div class="field"><label for="bmi-height-ft">Height (ft)</label><input type="number" id="bmi-height-ft" placeholder="e.g. 5" /></div>
+          <div class="field"><label for="bmi-height-in">Height (in)</label><input type="number" id="bmi-height-in" placeholder="e.g. 7" /></div>
+          <div class="field"><label for="bmi-weight-lb">Weight (lb)</label><input type="number" id="bmi-weight-lb" placeholder="e.g. 143" /></div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="bmi-calculate">Calculate BMI</button></div>
+        <div class="error-box" id="bmi-error" style="display:none;"></div>
+
+        <div class="readout" id="bmi-result" style="display:none;">
+          <div class="readout-grid">
+            <div><span class="readout-label">BMI</span><span class="readout-value" id="bmi-value">—</span></div>
+            <div><span class="readout-label">Category</span><span class="readout-value small" id="bmi-category">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== JSON FORMATTER ===================== -->
+      <section class="tool-panel" id="tool-json" data-tool="json">
+        <p class="tool-eyebrow">Text &amp; Dev · 14</p>
+        <h1 class="tool-title">JSON Formatter</h1>
+        <p class="tool-desc">Paste JSON to pretty-print, minify, or validate it — with a clear error message if something's broken.</p>
+
+        <div class="field">
+          <label for="json-input">JSON Input</label>
+          <textarea id="json-input" rows="8" placeholder='{"name":"Ada","skills":["C++","math"]}'></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="json-format">Format / Validate</button>
+          <button class="btn btn-ghost" id="json-minify">Minify</button>
+          <button class="btn btn-ghost" id="json-clear">Clear</button>
+        </div>
+
+        <div class="error-box" id="json-error" style="display:none;"></div>
+        <pre class="output-box" id="json-output" style="display:none;"></pre>
+      </section>
+
+      <!-- ===================== WORD & CHARACTER COUNTER ===================== -->
+      <section class="tool-panel" id="tool-words" data-tool="words">
+        <p class="tool-eyebrow">Text &amp; Dev · 15</p>
+        <h1 class="tool-title">Word &amp; Character Counter</h1>
+        <p class="tool-desc">Live counts as you type — handy for tweets, bios, captions and word-limited essays.</p>
+
+        <div class="field">
+          <label for="words-input">Your Text</label>
+          <textarea id="words-input" rows="8" placeholder="Start typing or paste your text here…"></textarea>
+        </div>
+
+        <div class="readout">
+          <div class="readout-grid">
+            <div><span class="readout-label">Words</span><span class="readout-value" id="words-count">0</span></div>
+            <div><span class="readout-label">Characters</span><span class="readout-value small" id="chars-count">0</span></div>
+            <div><span class="readout-label">Characters (no spaces)</span><span class="readout-value small" id="chars-nospace">0</span></div>
+            <div><span class="readout-label">Sentences</span><span class="readout-value small" id="sentences-count">0</span></div>
+            <div><span class="readout-label">Paragraphs</span><span class="readout-value small" id="paragraphs-count">0</span></div>
+            <div><span class="readout-label">Reading Time</span><span class="readout-value small" id="reading-time">0 min</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TEXT CASE CONVERTER ===================== -->
+      <section class="tool-panel" id="tool-case" data-tool="case">
+        <p class="tool-eyebrow">Text &amp; Dev · 16</p>
+        <h1 class="tool-title">Text Case Converter</h1>
+        <p class="tool-desc">Flip text between UPPERCASE, lowercase, Title Case, camelCase, snake_case and kebab-case.</p>
+
+        <div class="field">
+          <label for="case-input">Your Text</label>
+          <textarea id="case-input" rows="5" placeholder="Type something here…"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-case="upper">UPPERCASE</button>
+          <button class="btn btn-ghost" data-case="lower">lowercase</button>
+          <button class="btn btn-ghost" data-case="title">Title Case</button>
+          <button class="btn btn-ghost" data-case="sentence">Sentence case</button>
+          <button class="btn btn-ghost" data-case="camel">camelCase</button>
+          <button class="btn btn-ghost" data-case="snake">snake_case</button>
+          <button class="btn btn-ghost" data-case="kebab">kebab-case</button>
+        </div>
+
+        <div class="field">
+          <label for="case-output">Result</label>
+          <textarea id="case-output" rows="5" readonly></textarea>
+        </div>
+        <button class="btn-copy" id="case-copy" type="button">Copy result</button>
+      </section>
+
+      <!-- ===================== META TAG GENERATOR ===================== -->
+      <section class="tool-panel" id="tool-seo" data-tool="seo">
+        <p class="tool-eyebrow">Text &amp; Dev · 17</p>
+        <h1 class="tool-title">Meta Tag Generator</h1>
+        <p class="tool-desc">Fill in your page details and get ready-to-paste SEO, Open Graph and Twitter Card meta tags.</p>
+
+        <div class="row">
+          <div class="field"><label for="seo-title">Page Title</label><input type="text" id="seo-title" placeholder="My Awesome Page" /></div>
+          <div class="field"><label for="seo-author">Author</label><input type="text" id="seo-author" placeholder="Your Name" /></div>
+        </div>
+        <div class="field"><label for="seo-desc">Meta Description</label><textarea id="seo-desc" rows="2" placeholder="A short, compelling summary of the page (150–160 characters)."></textarea></div>
+        <div class="field"><label for="seo-keywords">Keywords (comma separated)</label><input type="text" id="seo-keywords" placeholder="tools, calculators, free" /></div>
+        <div class="field"><label for="seo-canonical">Canonical URL</label><input type="url" id="seo-canonical" placeholder="https://example.com/page" /></div>
+
+        <div class="row">
+          <div class="field"><label for="seo-og-title">OG Title</label><input type="text" id="seo-og-title" placeholder="Same as page title, or custom" /></div>
+          <div class="field"><label for="seo-og-type">OG Type</label>
+            <select id="seo-og-type"><option value="website">website</option><option value="article">article</option><option value="product">product</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="seo-og-desc">OG Description</label><textarea id="seo-og-desc" rows="2" placeholder="Description shown when shared on social media."></textarea></div>
+        <div class="field"><label for="seo-og-image">OG Image URL</label><input type="url" id="seo-og-image" placeholder="https://example.com/cover.jpg" /></div>
+
+        <div class="row">
+          <div class="field"><label for="seo-twitter-card">Twitter Card Type</label>
+            <select id="seo-twitter-card"><option value="summary_large_image">summary_large_image</option><option value="summary">summary</option></select>
+          </div>
+          <div class="field"><label for="seo-twitter-handle">Twitter Handle</label><input type="text" id="seo-twitter-handle" placeholder="@yourhandle" /></div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="seo-generate">Generate Tags</button></div>
+        <pre class="output-box" id="seo-output" style="display:none;"></pre>
+        <button class="btn-copy" id="seo-copy" type="button" style="display:none;">Copy tags</button>
+      </section>
+
+      <!-- ===================== PASSWORD GENERATOR ===================== -->
+      <section class="tool-panel" id="tool-pwd" data-tool="pwd">
+        <p class="tool-eyebrow">Text &amp; Dev · 18</p>
+        <h1 class="tool-title">Password Generator</h1>
+        <p class="tool-desc">Generates strong, random passwords locally in your browser using the Web Crypto API — nothing is sent anywhere.</p>
+
+        <div class="field">
+          <label for="pwd-length">Length: <span id="pwd-length-display">16</span></label>
+          <input type="range" id="pwd-length" min="6" max="64" value="16" />
+        </div>
+
+        <div class="check-row">
+          <label><input type="checkbox" id="pwd-upper" checked /> Uppercase (A-Z)</label>
+          <label><input type="checkbox" id="pwd-lower" checked /> Lowercase (a-z)</label>
+          <label><input type="checkbox" id="pwd-numbers" checked /> Numbers (0-9)</label>
+          <label><input type="checkbox" id="pwd-symbols" checked /> Symbols (!@#$…)</label>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="pwd-generate">Generate Password</button></div>
+        <div class="error-box" id="pwd-error" style="display:none;"></div>
+
+        <div class="readout" id="pwd-result" style="display:none;">
+          <span class="readout-label">Password</span>
+          <span class="readout-value" id="pwd-output" style="font-size:1.25rem;">—</span>
+          <div class="strength-bar"><div class="strength-bar-fill" id="pwd-strength-fill"></div></div>
+          <p class="readout-note" id="pwd-strength-label"></p>
+        </div>
+        <button class="btn-copy" id="pwd-copy" type="button" style="margin-top:0.6rem; display:none;">Copy password</button>
+      </section>
+
+      <!-- ===================== IMAGE COMPRESSOR ===================== -->
+      <section class="tool-panel" id="tool-img" data-tool="img">
+        <p class="tool-eyebrow">Creative · 19</p>
+        <h1 class="tool-title">Image Compressor</h1>
+        <p class="tool-desc">Shrink a photo's file size right in your browser. Nothing uploads anywhere — the compression happens on your device.</p>
+
+        <div class="field">
+          <label for="img-input">Choose an image</label>
+          <input type="file" id="img-input" accept="image/*" />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="img-quality">Quality: <span id="img-quality-display">70</span>%</label>
+            <input type="range" id="img-quality" min="10" max="100" value="70" />
+          </div>
+          <div class="field">
+            <label for="img-maxwidth">Max width (px, optional)</label>
+            <input type="number" id="img-maxwidth" placeholder="leave blank for original" min="50" />
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="img-compress" disabled>Compress Image</button></div>
+        <div class="error-box" id="img-error" style="display:none;"></div>
+
+        <div class="readout" id="img-result" style="display:none;">
+          <div class="readout-grid">
+            <div><span class="readout-label">Original Size</span><span class="readout-value small" id="img-original-size">—</span></div>
+            <div><span class="readout-label">Compressed Size</span><span class="readout-value small" id="img-compressed-size">—</span></div>
+            <div><span class="readout-label">Reduction</span><span class="readout-value small green" id="img-reduction">—</span></div>
+          </div>
+          <div class="btn-row" style="margin-top:1rem;">
+            <a class="btn" id="img-download" download="compressed.jpg">Download Compressed Image</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PDF MERGER ===================== -->
+      <section class="tool-panel" id="tool-pdf" data-tool="pdf">
+        <p class="tool-eyebrow">Creative · 20</p>
+        <h1 class="tool-title">PDF Merger</h1>
+        <p class="tool-desc">Combine multiple PDFs into one file, in the order you choose. Processed entirely in your browser.</p>
+
+        <div class="field">
+          <label for="pdf-input">Choose PDF files</label>
+          <input type="file" id="pdf-input" accept="application/pdf" multiple />
+        </div>
+
+        <ul class="file-list" id="pdf-file-list"></ul>
+
+        <div class="btn-row"><button class="btn" id="pdf-merge" disabled>Merge PDFs</button></div>
+        <div class="error-box" id="pdf-error" style="display:none;"></div>
+        <p class="hint" id="pdf-status"></p>
+
+        <div class="btn-row" id="pdf-download-row" style="display:none;">
+          <a class="btn" id="pdf-download" download="merged.pdf">Download Merged PDF</a>
+        </div>
+      </section>
+
+      <!-- ===================== QR CODE GENERATOR ===================== -->
+      <section class="tool-panel" id="tool-qr" data-tool="qr">
+        <p class="tool-eyebrow">Creative · 21</p>
+        <h1 class="tool-title">QR Code Generator</h1>
+        <p class="tool-desc">Turn any link or text into a scannable QR code, styled and sized your way.</p>
+
+        <div class="field">
+          <label for="qr-text">Text or URL</label>
+          <textarea id="qr-text" rows="2" placeholder="https://example.com">https://digitalheroesco.com</textarea>
+        </div>
+
+        <div class="row">
+          <div class="field"><label for="qr-size">Size</label>
+            <select id="qr-size"><option value="200">200 px</option><option value="300" selected>300 px</option><option value="400">400 px</option></select>
+          </div>
+          <div class="field"><label for="qr-ecl">Error Correction</label>
+            <select id="qr-ecl"><option value="L">L — low</option><option value="M" selected>M — medium</option><option value="Q">Q — quartile</option><option value="H">H — high</option></select>
+          </div>
+          <div class="field"><label for="qr-fg">Foreground</label><input type="color" id="qr-fg" value="#1b2430" /></div>
+          <div class="field"><label for="qr-bg">Background</label><input type="color" id="qr-bg" value="#ffffff" /></div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="qr-generate">Generate QR Code</button></div>
+        <div class="error-box" id="qr-error" style="display:none;"></div>
+
+        <div id="qr-canvas-wrap" style="margin-top:1rem;"></div>
+        <div class="btn-row" id="qr-download-row" style="display:none;">
+          <a class="btn" id="qr-download" download="qrcode.png">Download PNG</a>
+        </div>
+      </section>
+
+      <!-- ===================== BARCODE GENERATOR ===================== -->
+      <section class="tool-panel" id="tool-barcode" data-tool="barcode">
+        <p class="tool-eyebrow">Creative · 22</p>
+        <h1 class="tool-title">Barcode Generator</h1>
+        <p class="tool-desc">Generate a standard 1D barcode for a product code, asset tag, or library label.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="barcode-text">Value</label>
+            <input type="text" id="barcode-text" placeholder="e.g. 012345678905" value="012345678905" />
+          </div>
+          <div class="field">
+            <label for="barcode-format">Format</label>
+            <select id="barcode-format">
+              <option value="CODE128" selected>CODE128 (any text)</option>
+              <option value="EAN13">EAN-13 (13 digits)</option>
+              <option value="UPC">UPC-A (12 digits)</option>
+              <option value="CODE39">CODE39</option>
+              <option value="ITF14">ITF-14 (14 digits)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn" id="barcode-generate">Generate Barcode</button></div>
+        <div class="error-box" id="barcode-error" style="display:none;"></div>
+
+        <div style="margin-top:1rem; background:#fff; border:1px solid var(--mist); border-radius:8px; padding:1rem; text-align:center;">
+          <svg id="barcode-svg"></svg>
+        </div>
+        <div class="btn-row" id="barcode-download-row" style="display:none;">
+          <a class="btn" id="barcode-download" download="barcode.png">Download PNG</a>
+        </div>
+      </section>
+
+      <!-- ===================== COLOR PALETTE GENERATOR ===================== -->
+      <section class="tool-panel" id="tool-hex" data-tool="hex">
+        <p class="tool-eyebrow">Creative · 23</p>
+        <h1 class="tool-title">Color Palette Generator</h1>
+        <p class="tool-desc">Build a palette from a base color, or shuffle a random one. Click any swatch to copy its hex code.</p>
+
+        <div class="row">
+          <div class="field"><label for="hex-base">Base Color</label><input type="color" id="hex-base" value="#c77d2e" /></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="hex-from-base">Generate From Base</button>
+          <button class="btn btn-ghost" id="hex-random">Shuffle Random Palette</button>
+        </div>
+
+        <div class="swatch-grid" id="hex-swatches"></div>
+      </section>
+
+      <!-- ===================== RESUME BUILDER ===================== -->
+      <section class="tool-panel" id="tool-cv" data-tool="cv">
+        <p class="tool-eyebrow">Creative · 24</p>
+        <h1 class="tool-title">Resume Builder</h1>
+        <p class="tool-desc">Fill the form, watch the preview update live, then print or save it as a PDF.</p>
+
+        <h3>Personal Info</h3>
+        <div class="row">
+          <div class="field"><label for="cv-name">Full Name</label><input type="text" id="cv-name" placeholder="Jordan Lee" /></div>
+          <div class="field"><label for="cv-title">Title / Role</label><input type="text" id="cv-title" placeholder="Frontend Developer" /></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="cv-email">Email</label><input type="email" id="cv-email" placeholder="jordan@example.com" /></div>
+          <div class="field"><label for="cv-phone">Phone</label><input type="text" id="cv-phone" placeholder="+91 90000 00000" /></div>
+          <div class="field"><label for="cv-location">Location</label><input type="text" id="cv-location" placeholder="Lucknow, India" /></div>
+        </div>
+        <div class="field"><label for="cv-links">Links</label><input type="text" id="cv-links" placeholder="github.com/you, linkedin.com/in/you" /></div>
+        <div class="field"><label for="cv-summary">Summary</label><textarea id="cv-summary" rows="3" placeholder="One or two sentences about who you are and what you build."></textarea></div>
+
+        <h3>Experience</h3>
+        <div id="cv-exp-list"></div>
+        <div class="btn-row"><button class="btn btn-ghost" id="cv-add-exp" type="button">+ Add experience</button></div>
+
+        <h3>Education</h3>
+        <div id="cv-edu-list"></div>
+        <div class="btn-row"><button class="btn btn-ghost" id="cv-add-edu" type="button">+ Add education</button></div>
+
+        <div class="field"><label for="cv-skills">Skills (comma separated)</label><input type="text" id="cv-skills" placeholder="JavaScript, React, CSS, Git" /></div>
+
+        <div class="btn-row"><button class="btn" id="cv-print" type="button">Print / Save as PDF</button></div>
+
+        <h3>Live Preview</h3>
+        <div class="preview-card" id="cv-preview"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>Workbench is a free, browser-only toolset. Nothing you type is uploaded or stored anywhere. ·
+      <a href="https://digitalheroesco.com" target="_blank" rel="noopener">digitalheroesco.com</a>
+    </p>
+  </footer>
+</div>
+
+<div id="print-area" class="print-only" aria-hidden="true"></div>
+
+<!-- Third-party libraries used by the QR and PDF tools (loaded from a public CDN, run entirely in your browser) -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.12.3/dist/JsBarcode.all.min.js"></script>
+
+<script src="js/utils.js"></script>
+<script src="js/tools-finance.js"></script>
+<script src="js/tools-converters.js"></script>
+<script src="js/tools-time.js"></script>
+<script src="js/tools-text.js"></script>
+<script src="js/tools-media.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
